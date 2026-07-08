@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TallyPro - Premium Mobile Tally Counter</title>
+  <!-- Google Fonts: Outfit for sleek typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Animated Gradients -->
+  <div class="bg-gradient-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- Main Desktop Phone Frame Wrapper -->
+  <div class="phone-frame">
+    <div class="phone-speaker"></div>
+    <div class="phone-camera"></div>
+    
+    <!-- Phone Screen Content -->
+    <div class="phone-screen">
+      
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="status-time" id="status-time">09:41</span>
+        <div class="status-icons">
+          <!-- Signal Icon -->
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+            <rect x="1" y="8" width="2" height="3" rx="0.5"/>
+            <rect x="5" y="6" width="2" height="5" rx="0.5"/>
+            <rect x="9" y="4" width="2" height="7" rx="0.5"/>
+            <rect x="13" y="1" width="2" height="10" rx="0.5"/>
+          </svg>
+          <!-- Wifi Icon -->
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+            <path d="M8 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-4.95-6.364a1 1 0 0 1 1.414 0c2.18 2.18 5.72 2.18 7.9 0a1 1 0 1 1 1.414 1.414 8.953 8.953 0 0 0-10.728 0 1 1 0 0 1-1.4-1.414zm-2.828-2.828a1 1 0 0 1 1.414 0c5.302 5.302 13.894 5.302 19.196 0a1 1 0 0 1 1.414 1.414c-6.082 6.082-15.942 6.082-22.024 0a1 1 0 0 1 0-1.414z"/>
+          </svg>
+          <!-- Battery Icon -->
+          <svg width="22" height="11" viewBox="0 0 22 11" fill="currentColor">
+            <rect x="0.5" y="0.5" width="18" height="10" rx="2.5" fill="none" stroke="currentColor"/>
+            <rect x="2.5" y="2.5" width="14" height="6" rx="1.5" id="battery-fill"/>
+            <path d="M20 3.5h1v4h-1z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <h1>TallyPro</h1>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="header-btn" title="Toggle Theme" aria-label="Toggle Theme">
+            <!-- Sun Icon (Light Mode) -->
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <!-- Moon Icon (Dark Mode) -->
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="settings-toggle" class="header-btn" title="Target Settings" aria-label="Target Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Counter Dashboard -->
+      <main class="app-content">
+        <!-- Target Circular Progress Container -->
+        <div class="counter-display-card">
+          <!-- Circular Progress SVG -->
+          <svg class="progress-ring" width="220" height="220">
+            <defs>
+              <linearGradient id="gradient-progress" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-start)" />
+                <stop offset="100%" stop-color="var(--accent-end)" />
+              </linearGradient>
+            </defs>
+            <circle class="progress-ring-bg" stroke="var(--bg-ring)" stroke-width="12" fill="transparent" r="95" cx="110" cy="110"/>
+            <circle class="progress-ring-fill" id="progress-ring-fill" stroke="url(#gradient-progress)" stroke-width="12" stroke-linecap="round" fill="transparent" r="95" cx="110" cy="110" stroke-dasharray="596.9" stroke-dashoffset="596.9"/>
+          </svg>
+
+          <!-- Inside Ring Value -->
+          <div class="counter-value-container">
+            <span class="counter-label" id="counter-label-desc">Tally Count</span>
+            <div class="counter-value" id="counter-value">0</div>
+            <div class="counter-target-indicator" id="target-indicator">Target: None</div>
+          </div>
+        </div>
+
+        <!-- Quick Controls Widget -->
+        <div class="quick-settings-row">
+          <!-- Step Size Control -->
+          <div class="setting-widget">
+            <span class="widget-label">Step Size</span>
+            <div class="btn-group">
+              <button class="step-btn active" data-step="1">1</button>
+              <button class="step-btn" data-step="5">5</button>
+              <button class="step-btn" data-step="10">10</button>
+            </div>
+          </div>
+
+          <!-- Sound and Vibe toggles -->
+          <div class="setting-widget settings-toggles">
+            <button id="sound-toggle" class="icon-toggle-btn active" title="Toggle Sound" aria-label="Toggle Sound">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="sound-wave-1" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+            <button id="haptic-toggle" class="icon-toggle-btn active" title="Toggle Haptics" aria-label="Toggle Haptics">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v4M8 23h8"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Control Buttons -->
+        <div class="control-actions-wrapper">
+          <!-- Minus Action -->
+          <button id="btn-decrement" class="action-btn btn-minus" aria-label="Decrement counter">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          
+          <!-- Big Plus Action -->
+          <button id="btn-increment" class="action-btn btn-plus-main" aria-label="Increment counter">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          
+          <!-- Reset Action -->
+          <button id="btn-reset" class="action-btn btn-reset" aria-label="Reset counter">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible History Drawer -->
+        <div class="history-drawer" id="history-drawer">
+          <div class="drawer-header" id="drawer-header">
+            <h3>Recent Log History</h3>
+            <div class="drawer-actions">
+              <button id="clear-history" class="text-btn">Clear</button>
+              <svg id="drawer-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="drawer-content" id="history-list">
+            <div class="empty-history-text">No tally events recorded yet.</div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Settings / Target Setup Overlay Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Target Settings</h2>
+        <button id="close-modal" class="close-btn" aria-label="Close modal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="target-input">Target Count (Goal)</label>
+          <input type="number" id="target-input" placeholder="e.g. 100 (0 to disable)" min="0" value="0">
+          <p class="field-help">Setting a target updates the progress ring visualizer and notifies you when reached.</p>
+        </div>
+        <div class="form-group">
+          <label for="title-input">Counter Label</label>
+          <input type="text" id="title-input" placeholder="e.g. Daily Water Glasses" maxlength="25">
+        </div>
+        <button id="save-settings" class="primary-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
